@@ -1,6 +1,6 @@
 # Minecraft 1.21.1 / NeoForge port
 
-HoloGui, Ariente and ArienteWorld are on `1.21_neo` in the Multi21_neo workspace. Their source baselines are the latest local Forge 1.20 commits: HoloGui `7604a1a`, Ariente `f1b019f`, and ArienteWorld `ab9178b`. Java 21 and the Gradle 8.14.2 wrappers are required.
+HoloGui, Ariente and ArienteWorld are on `1.21_neo` in the 1.21.1 workspace. Their source baselines are the latest local Forge 1.20 commits: HoloGui `7604a1a`, Ariente `f1b019f`, and ArienteWorld `ab9178b`. Java 21 and the Gradle 8.14.2 wrappers are required.
 
 The workspace compiles and runs the included McJtyLib 9.0.22 and The One Probe sources. Standalone builds use the shared script's published 1.21 dependencies, including McJtyLib `1.21-9.0.21.20`. Unpublished HoloGui/Ariente artifacts can be supplied through `-Pariente_dependency_repository=<repository URL>`. The build supports an explicit `-Pgradletools_path=<file>`, the workspace/parent script, and the matching remote script as fallback. No machine paths are embedded in the build.
 
