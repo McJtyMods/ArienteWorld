@@ -1,4 +1,4 @@
-// From Multi_neo: ./gradlew :ArienteWorld:runGameTestServer -I ../ArienteWorld_neo/tools/soldier_balance_tests.gradle
+// From the workspace root: ./gradlew :ArienteWorld:runGameTestServer -I ArienteWorld/tools/soldier_balance_tests.gradle
 gradle.afterProject { p ->
     if (p.name == 'ArienteWorld') {
         p.sourceSets.gameTest.java.setIncludes(['mcjty/arienteworld/SoldierBalanceTests.java'])
