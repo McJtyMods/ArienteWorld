@@ -184,7 +184,7 @@ Use Java 25 from this checkout:
 
 ```sh
 python3 tools/create_tutorial.py
-python3 tools/create_tutorial.py --verify --saves ../Multi_fabric/workspace/runs/client/saves
+python3 tools/create_tutorial.py --verify --saves ../workspace/runs/client/saves
 ```
 
 The generator builds a 9 by 9 chunk city in a void world, with a central teaching
@@ -196,24 +196,24 @@ checks the same systems after reloading. Existing worlds require `--replace`;
 `--port` selects the loopback authoring-server port.
 
 For the opt-in client smoke check, copy the generated tutorial to
-`build/tutorial/client/saves/PortSmoke`, then run from `Multi_fabric`:
+`build/tutorial/client/saves/PortSmoke`, then run from the workspace root:
 
 ```sh
-./gradlew -I ../ArienteWorld_fabric/tools/tutorial.gradle -Ptutorial_client_smoke :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_client_smoke :ArienteWorld:runClient
 ```
 
 This disposable copy checks the baked ship, armor and holographic interfaces,
 enters the Ariente dimension, captures screenshots and exits. The same check can cover every mod included in MultiWorkspace: copy the save to
-`../Multi_fabric/workspace/build/verification/port-smoke/saves/PortSmoke`, then use:
+`../workspace/build/verification/port-smoke/saves/PortSmoke`, then use:
 
 ```sh
-./gradlew -I ../ArienteWorld_fabric/tools/tutorial.gradle -I ../ArienteWorld_fabric/tools/workspace_port_smoke.gradle :workspace:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -I ArienteWorld/tools/workspace_port_smoke.gradle :workspace:runClient
 ```
 
 A focused rendering regression uses the same disposable `PortSmoke` copy:
 
 ```sh
-./gradlew -I ../ArienteWorld_fabric/tools/tutorial.gradle -Ptutorial_render_checks :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_render_checks :ArienteWorld:runClient
 ```
 
 It checks synchronized multipart input, output, sensor and round-robin devices
@@ -226,7 +226,7 @@ Live-camera checks exercise repeated native world renders, player movement,
 holographic/live switching, texture resizing and camera pan:
 
 ```sh
-./gradlew -I ../ArienteWorld_fabric/tools/tutorial.gradle -Ptutorial_live_camera_checks :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_live_camera_checks :ArienteWorld:runClient
 ```
 
 Add `-Ptutorial_live_camera_fabulous` to cover the Fabulous graphics preset.
@@ -237,7 +237,7 @@ The flux ship HUD check holds a mounted ship at 50% charge and samples its
 battery fill across 120 consecutive captures while changing the pilot's view:
 
 ```sh
-./gradlew -I ../ArienteWorld_fabric/tools/tutorial.gradle -Ptutorial_ship_hud_checks :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_ship_hud_checks :ArienteWorld:runClient
 ```
 
 Add `-Ptutorial_ship_hud_fabulous` to test Fabulous transparency. It uses the same
@@ -250,7 +250,7 @@ The authoring fixtures are excluded from release jars. Datagen uses `:ArienteWor
 
 Targets Minecraft 26.1.2 with Java 25, on local branch `26.1.2_fabric`.
 Build with `./gradlew build` in this checkout, or `./gradlew :ArienteWorld:build`
-from the sibling `Multi_fabric` workspace. Included McJtyLib, TOP, HoloGui and
+from the parent workspace. Included McJtyLib, TOP, HoloGui and
 Ariente checkouts are used in compilation and development runs. Isolated builds
 need matching Fabric Maven artifacts; `-Pgradletools_path=<file>` selects an
 explicit shared build script.
