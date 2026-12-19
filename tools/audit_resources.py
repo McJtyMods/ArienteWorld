@@ -36,7 +36,11 @@ def main():
     def reference(identifier, kind, suffix):
         namespace, separator, path = identifier.partition(':')
         if separator and namespace in ('arienteworld', 'ariente', 'hologui'):
-            roots = [ROOT] if namespace == NAMESPACE else [ROOT.parent / ('Ariente_neo' if namespace == 'ariente' else 'ModHoloGui_neo')]
+            if namespace == NAMESPACE:
+                roots = [ROOT]
+            else:
+                mod = 'Ariente' if namespace == 'ariente' else 'ModHoloGui'
+                roots = [ROOT.parent / mod, ROOT.parent / f'{mod}_neo']
             name = f'assets/{namespace}/{kind}/{path}{suffix}'
             if not any((root / source / name).is_file() for root in roots
                        for source in ('src/main/resources', 'src/generated/resources')):

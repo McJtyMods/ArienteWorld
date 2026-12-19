@@ -38,7 +38,7 @@ and the installed 26.3 sources were used as API references.
 
 ## Verification
 
-With Java 25 selected, run from `../Multi_neo`:
+With Java 25 selected, run from the workspace root:
 
 ```sh
 ./gradlew :Ariente:runClientData :ArienteWorld:runClientData
@@ -76,10 +76,10 @@ of both dimensions were visually inspected. Biome spawn data uses the native
 `overlay` modifier so NeoForge biome modifiers can edit it.
 
 To repeat that smoke, copy Tutorial to
-`../Multi_neo/workspace/build/verification/port-smoke/saves/Tutorial`, then run:
+`../workspace/build/verification/port-smoke/saves/Tutorial`, then run:
 
 ```sh
-./gradlew -I ../ArienteWorld_neo/tools/workspace_port_smoke.gradle :workspace:runClient
+./gradlew -I ArienteWorld/tools/workspace_port_smoke.gradle :workspace:runClient
 ```
 
 The original port was staged for review without creating commits.
@@ -87,7 +87,7 @@ The original port was staged for review without creating commits.
 ## Tutorial reference world
 
 The verified stopped save is installed at
-`../Multi_neo/workspace/run/saves/Tutorial`. Launch `:workspace:runClient` and
+`../workspace/run/saves/Tutorial`. Launch `:workspace:runClient` and
 select **Tutorial**. The authoring save and logs remain under
 `build/tutorial/server`. Client checks use separate disposable copies under
 `build/verification` so the reference save stays available for playtesting.
@@ -96,7 +96,7 @@ To create and install it again:
 
 ```sh
 python3 tools/create_tutorial.py
-python3 tools/create_tutorial.py --verify --saves ../Multi_neo/workspace/run/saves
+python3 tools/create_tutorial.py --verify --saves ../workspace/run/saves
 ```
 
 Existing saves are protected unless `--replace` is explicitly supplied. Build

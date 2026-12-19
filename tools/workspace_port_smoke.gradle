@@ -1,4 +1,4 @@
-// Run from Multi_neo: ./gradlew -I ../ArienteWorld_neo/tools/workspace_port_smoke.gradle :workspace:runClient
+// Run from the workspace root: ./gradlew -I ArienteWorld/tools/workspace_port_smoke.gradle :workspace:runClient
 // Uses a disposable copy of Tutorial under workspace/build/verification/port-smoke.
 gradle.projectsEvaluated {
     def workspace = gradle.rootProject.findProject(':workspace')
