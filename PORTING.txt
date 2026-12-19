@@ -68,10 +68,10 @@ SOLDIER/SKY AND STANDALONE FOLLOW-UP (2026-10-31)
 
 WORKSPACE, HISTORY AND USER REQUIREMENTS
 =======================================
-- Work in /data/Projects/McTech20/ArienteWorld, inside the MultiWorkspace at
-  /data/Projects/McTech20. Local branch: 1.20; workspace branch: 1.20_tech.
+- Work in ArienteWorld/ inside the Forge 1.20.1 MultiWorkspace.
+  Use branch 1.20 for the mod and 1.20_tech for the workspace.
   Target: Minecraft 1.20.1 / Forge 47.1.3 / Java 17 / Gradle wrapper 7.6.4.
-- Read /data/Projects/MinecraftMods/AGENTS.md and applicable repository guidance.
+- Read AGENTS.md in the parent of the workspace and any repository guidance.
   Follow McJty style and McJtyLib/HoloGui conventions. Keep workspace builds/runs
   on included local Ariente, ModHoloGui, McJtyLib and TheOneProbe sources.
 - Branch 1.20 starts from origin/1.16:
@@ -88,9 +88,9 @@ WORKSPACE, HISTORY AND USER REQUIREMENTS
 - The user creates NEW WORLDS for every check. Old-chunk migration and previous
   development-save compatibility are not required. Fix generation directly;
   ordinary save/load correctness for current worlds still matters.
-- Preserve original assets, themes and deterministic generation. References:
-  /data/Projects/MinecraftMods/ariente_screenshots, especially ariente_world2.jpg.
-  The latter shows sprawling landscape cities, not just standalone complexes.
+- Preserve original assets, themes and deterministic generation. See
+  ariente_world2.jpg in the archived ariente_screenshots directory for a
+  reference showing cities that span the landscape.
 - The initial port checkpoint has been committed locally. All three checkouts
   were clean at the start of Ariente's phase-1 equipment task. Preserve unrelated
   edits/staging on future tasks; stage task changes and do not create commits.
@@ -296,7 +296,7 @@ Focused validation
   worlds. Door gameplay implementation was unchanged.
 - Java 17 build/reobfuscation and all 53 required dedicated GameTests pass in a
   NEW isolated world under build/phase1-verified-gametest. The latest log is
-  /tmp/arienteworld-phase1-verified.log; build output and temporary scripts are
+  arienteworld-phase1-verified.log; build output and temporary scripts are
   local evidence, not durable prerequisites. Player progression, sustained
   spawning/AI and broad multiplayer remain phases 2..4 rather than claims made
   by this worldgen audit.
@@ -305,7 +305,7 @@ Focused validation
   client, using fresh chunks. Forest/rough terrain and surface/covered districts
   were visually inspected. Screenshots: build/verification/world-phase1-{forest,
   rough,surface,underground}.png. The final log is
-  /tmp/arienteworld-phase1-client-final.log. This checks current geometry/theme,
+  arienteworld-phase1-client-final.log. This checks current geometry/theme,
   not pixel identity with an unknown original seed or shader compatibility.
 - To repeat the visual check, include the gameTest source set in the focused
   client as described below and pass arienteworld.phase1VisualCheck=true to the
@@ -314,7 +314,7 @@ Focused validation
   four generated scenes and exits after screenshots. Keep its window unpaused;
   acknowledge Minecraft's experimental-world notice if shown. It must never be
   enabled in a player save. Output goes to ../verification relative to that
-  isolated working directory. No /tmp script is required by the tracked driver.
+  isolated working directory. No temporary script is required by the tracked driver.
 
 PHASE 2 - EXPLORATION, SECURITY AND SURVIVAL WORKFLOW CHECKPOINT (2026-10-31)
 ===========================================================================
@@ -360,9 +360,9 @@ Dedicated progression/security evidence
   Existing combat/equipment/resource/Constructor tests remain part of the same
   suite; no missing original recipes or new city interiors were invented.
 - All 56 required dedicated GameTests pass in a NEW isolated world under
-  build/phase2-checked-gametest. Log: /tmp/arienteworld-phase2-checked.log.
+  build/phase2-checked-gametest. Log: arienteworld-phase2-checked.log.
   Java 17 workspace builds/reobfuscation pass for both mods. Local build output
-  and /tmp scripts/logs are evidence, not tracked prerequisites.
+  and temporary scripts and logs are evidence, not tracked prerequisites.
 
 Native client travel/progression/spawn evidence
 - ExplorationClientChecks passes in a fresh isolated native integrated client.
@@ -391,9 +391,9 @@ Native client travel/progression/spawn evidence
   property arienteworld.phase2ClientCheck=true, in a NEW disposable world under
   an isolated working directory such as build/phase2-client. Never enable this
   fixture in a player save or alongside another player-moving fixture. It exits
-  on success. Log: /tmp/arienteworld-phase2-client-fixed.log; world:
-  build/phase2-client/saves/Phase2VerificationFixed. No tracked /tmp script is
-  required; the common init-script example below supports the property.
+  on success. Log: arienteworld-phase2-client-fixed.log; world:
+  build/phase2-client/saves/Phase2VerificationFixed. No separate script is
+  required because the common init-script example below supports the property.
 
 City authoring and administrative tools (phase 3, implemented 2026-10-30)
 - /arienteworld (alias /arworld) now includes editmode, savecity, syncchunk,
@@ -569,7 +569,7 @@ VERIFICATION ALREADY PERFORMED - KEEP THE LIMITS VISIBLE
   restored-surface-city.png, restored-underground-city.png, restored-vegetation.png,
   restored-station-levitator.png, ship-shield-sky.png, generated-cables.png,
   tank-billboards-{fancy,fabulous}.png and hologram-world-{fancy,fabulous}.png.
-  These and local /tmp harnesses may not survive a new environment.
+  These and temporary local harnesses may not survive a new environment.
 - Latest client renderer changes were build/client-checked after the last
   dedicated suite. Do not claim all checks were repeated after each change.
   Ariente equipment/progression changes reran the dedicated suite and focused clients;
@@ -684,26 +684,26 @@ Longer natural-spawn and connected-progression check
   The shorter default phase-2 observation remains 1,200 ticks per window.
 
 Local evidence (ignored output, not durable prerequisites)
-- /tmp/arienteworld-phase4-server-final.log: partial FULL availability, real full
+- arienteworld-phase4-server-final.log: partial FULL availability, real full
   unload/reload, 12,000 native AI ticks, both fuel types and pre-restart save/exit.
-- /tmp/arienteworld-phase4-{alpha,beta}-final.log: both real network journeys and
+- arienteworld-phase4-{alpha,beta}-final.log: both real network journeys and
   model/reload audits before process restart.
-- /tmp/arienteworld-phase4-server-restart.log and the {alpha,beta}-restart.log
+- arienteworld-phase4-server-restart.log and the {alpha,beta}-restart.log
   counterparts: exact pre-tick SavedData and reloaded city checks, then both
   real network journeys again after process restart. Guard UUIDs and the configured
   sentinel population are checked, including rejection of duplicate respawns.
 - The final clean-exit network replay is recorded in
-  /tmp/arienteworld-phase4-{server,alpha,beta}-clean.log. Clients accept the
+  arienteworld-phase4-{server,alpha,beta}-clean.log. Clients accept the
   expected server disconnect after reporting their completed checks.
-- /tmp/arienteworld-phase4-spawn-soak.log: the longer spawn/progression check.
-- /tmp/arienteworld-phase4-{data,tests,standalone,local-dependencies}.log and
+- arienteworld-phase4-spawn-soak.log: the longer spawn/progression check.
+- arienteworld-phase4-{data,tests,standalone,local-dependencies}.log and
   build/verification/{datagen,phase4-gametest,world-final,spawn-soak}: supporting
   datagen/build/test/save evidence. Recreate from the tracked tools when absent.
 
 Build and publication status
 - Java 17 workspace builds/reobfuscation pass for Ariente, ArienteWorld and HoloGui;
   all 58 required dedicated GameTests pass in a NEW isolated world under
-  build/verification/phase4-gametest. Log: /tmp/arienteworld-phase4-tests.log.
+  build/verification/phase4-gametest. Log: arienteworld-phase4-tests.log.
 - Standalone companion build/reobfuscation passes with current Ariente and HoloGui
   published to a disposable LOCAL Maven staging repository. The optional
   ariente_dependency_repository property supports this without replacing normal
@@ -761,8 +761,8 @@ use a NEW name/world for a fresh complete audit and timed soak.
 
 BUILDING, RUNNING AND REPRODUCING CHECKS
 ======================================
-Run from /data/Projects/McTech20 with Java 17 (see Ariente's handoff for the local
-JAVA_HOME example; do not add machine-specific paths to build configuration):
+Set JAVA_HOME to a JDK 17 installation and run these commands from the
+Forge 1.20.1 workspace root.
   ./gradlew :Ariente:build :ArienteWorld:build :ModHoloGui:build
   ./gradlew :ArienteWorld:runGameTestServer -Pariente_runs
   ./gradlew :ArienteWorld:runClient -Pariente_runs
@@ -817,8 +817,8 @@ is loaded. Other optional game-JVM properties are ariente.machineGuiCheck,
 ariente.cartRenderCheck and ariente.pearlRenderCheck. Use the relevant driver;
 independent drivers can move the player or overwrite each other's fixtures.
 TextureModelChecks runs automatically when its fixture and source set are loaded.
-Previously used /tmp/ariente-hologui-client.gradle added the workspace's exact
-Embeddium/Oculus runtime dependencies; /tmp/ariente-hologui-vanilla-client.gradle
+Previously used ariente-hologui-client.gradle added the workspace's exact
+Embeddium/Oculus runtime dependencies; ariente-hologui-vanilla-client.gradle
 selected Fabulous in the isolated options. Treat these scripts as conveniences,
 not prerequisites; recreate from the tracked tests and the setup above if absent.
 The companion's focused runData now generates server block loot/tags into isolated
