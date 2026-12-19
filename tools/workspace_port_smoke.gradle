@@ -1,4 +1,4 @@
-// Run from Multi_fabric with both tutorial.gradle and this init script.
+// Run from the workspace root with both tutorial.gradle and this init script.
 // Uses a disposable Tutorial copy under workspace/build/verification/port-smoke.
 gradle.afterProject { workspace ->
     if (workspace.name == 'workspace') {
