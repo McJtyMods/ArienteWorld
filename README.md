@@ -194,14 +194,14 @@ With Java 25 selected through `JAVA_HOME`, run from this checkout:
 
 ```sh
 python3 tools/create_tutorial.py
-python3 tools/create_tutorial.py --verify --saves ../Multi_neo/workspace/run/saves
+python3 tools/create_tutorial.py --verify --saves ../workspace/run/saves
 ```
 
 The first command builds under `build/tutorial/server`. The second restarts that
 world, checks persistence and installs it in the development client's saves list.
 Use `--directory` for another authoring directory or `--saves` for another client.
 Existing worlds are protected unless `--replace` is supplied. For example,
-`python3 tools/create_tutorial.py --verify --replace --saves ../Multi_neo/workspace/run/saves`
+`python3 tools/create_tutorial.py --verify --replace --saves ../workspace/run/saves`
 replaces the installed Tutorial after verification succeeds, without a backup.
 All registered block-entity types are represented, including multipart nodes.
 The automation exhibit uses a closed Field Marker border with no interior markers.
@@ -276,7 +276,7 @@ For screenshots, copy the completed save to
 `build/tutorial/client/saves/Tutorial` and run from the multiworkspace root:
 
 ```sh
-./gradlew -I ../ArienteWorld_neo/tools/tutorial.gradle -Ptutorial_preview :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_preview :ArienteWorld:runClient
 ```
 
 The preview uses its own copy and writes city, plaza, bend, beam, elevator and
@@ -313,7 +313,7 @@ For the display-position regression, copy the stopped authoring save to
 `build/tutorial/position-check/saves/Tutorial`, then run from the workspace root:
 
 ```sh
-./gradlew -I ../ArienteWorld_neo/tools/tutorial.gradle -Ptutorial_position_check -Ptutorial_client_directory=build/tutorial/position-check :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_position_check -Ptutorial_client_directory=build/tutorial/position-check :ArienteWorld:runClient
 ```
 
 This checks nine views: diagonal and cardinal turns, looking up/down, moving
@@ -327,7 +327,7 @@ For the forcefield sound regression, copy the stopped authoring save to
 `build/tutorial/sound-check/saves/Tutorial`, then run from the workspace root:
 
 ```sh
-./gradlew -I ../ArienteWorld_neo/tools/tutorial.gradle -Ptutorial_forcefield_sound_check -Ptutorial_client_directory=build/tutorial/sound-check :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_forcefield_sound_check -Ptutorial_client_directory=build/tutorial/sound-check :ArienteWorld:runClient
 ```
 
 The check approaches and leaves the working shield, re-enters during fade-out,
@@ -337,10 +337,11 @@ profile contains `forcefield-sound.csv`; success logs `FORCEFIELD SOUND CHECK: p
 It changes the disposable save and its sound settings, so use a fresh copy.
 
 For the live-camera and tank transparency regression, copy the stopped
-authoring save to a disposable profile under `/var/tmp`, then run from `Multi_neo`:
+authoring save to `build/tutorial/render-check/saves/Tutorial` in ArienteWorld.
+Run the check from the workspace root.
 
 ```sh
-TMPDIR=/var/tmp ./gradlew -I ../ArienteWorld_neo/tools/tutorial.gradle -Ptutorial_render_regression -Ptutorial_client_directory=/var/tmp/ariente-render-check :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_render_regression -Ptutorial_client_directory=build/tutorial/render-check :ArienteWorld:runClient
 ```
 
 The profile must contain `saves/Tutorial`. The check builds a static camera
@@ -360,10 +361,10 @@ runs log `RENDER REGRESSION: all camera and tank checks passed` and exit. These
 fixtures are excluded from released mods. Remove disposable profiles when done.
 
 For a focused power armor check, copy the stopped Tutorial save to
-`build/tutorial/armor-client/saves/Tutorial`, then run from `Multi_neo`:
+`build/tutorial/armor-client/saves/Tutorial`, then run from the workspace root:
 
 ```sh
-TMPDIR=/var/tmp ./gradlew -I ../ArienteWorld_neo/tools/tutorial.gradle -Ptutorial_armor_check -Ptutorial_client_directory=build/tutorial/armor-client :ArienteWorld:runClient
+./gradlew -I ArienteWorld/tools/tutorial.gradle -Ptutorial_armor_check -Ptutorial_client_directory=build/tutorial/armor-client :ArienteWorld:runClient
 ```
 
 The check renders the unequipped player, every power armor slot separately, the
@@ -398,7 +399,7 @@ McJtyLib 26.2-10.0.3 supplies the model helpers required by these ports. Publish
 McJtyLib, HoloGui and Ariente in that order before distributing the standalone
 companion. Maven fallbacks use the matching 26.2 versions.
 
-From `../Multi_neo`, with Java 25 selected:
+From the workspace root, with Java 25 selected:
 
 ```sh
 ./gradlew :McJtyLib:build :ModHoloGui:build :Ariente:build :ArienteWorld:build :workspace:build
@@ -438,7 +439,7 @@ Validated on 2026-11-09:
   to select terrain without moving the shared chunk meshes.
 
 The verified stopped Tutorial is installed at
-`../Multi_neo/workspace/run/saves/Tutorial`. Launch `:workspace:runClient` and select
+`../workspace/run/saves/Tutorial`. Launch `:workspace:runClient` and select
 **Tutorial**. The authoring save remains at `build/tutorial/server/Tutorial`;
 visual tests use disposable copies under `build/verification/`. Logs and images
 are build outputs and are excluded from Git. Full survival, multiplayer and
